@@ -3,140 +3,522 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Good Strategy Limited - Consultancy</title>
+    <title>Good Strategy Limited — Software Engineering &amp; Architecture Consultancy</title>
+    <meta
+      name="description"
+      content="London-based software engineering and architecture consultancy helping organisations design, build, and untangle critical production software."
+    />
+    <meta
+      property="og:title"
+      content="Good Strategy Limited — Software Engineering &amp; Architecture Consultancy"
+    />
+    <meta
+      property="og:description"
+      content="Pragmatic software engineering, system architecture, and technical advisory from London."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23064F6E'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='600' fill='%23F6F3EB'%3EGS%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("js-reveal");
+      }
+    </script>
     <link href="style.css" rel="stylesheet" />
   </head>
-  <body class="bg-gray-100">
+  <body id="top" class="bg-paper text-ink font-sans antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-hanada focus:text-paper focus:px-4 focus:py-2 focus:rounded-sm focus:text-sm focus:font-medium"
+    >
+      Skip to content
+    </a>
+
     <!-- Header -->
-    <header class="bg-white shadow-md">
-      <div
-        class="container mx-auto px-4 py-3 flex justify-between items-center"
-      >
-        <div class="text-xl font-semibold">
-          <a href="#" class="text-indigo-600">Good Strategy Limited</a>
-        </div>
-        <nav>
-          <ul class="flex space-x-4 text-gray-800">
-            <li><a href="#services">Services</a></li>
-            <li><a href="#contact">Contact Us</a></li>
+    <header class="bg-paper border-b border-rule">
+      <div class="max-w-6xl mx-auto px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
+        <a href="#top" class="inline-flex items-baseline gap-2 group">
+          <span class="font-serif text-xl sm:text-2xl font-medium tracking-tight text-ink">
+            Good Strategy
+          </span>
+          <span class="text-xs uppercase tracking-widest text-ink-muted font-medium">
+            Limited
+          </span>
+        </a>
+        <nav aria-label="Primary">
+          <ul class="flex items-center gap-6 sm:gap-8 text-sm font-medium text-ink">
+            <li>
+              <a
+                href="#services"
+                class="py-2 inline-block text-ink-muted hover:text-ink transition-colors duration-150"
+              >
+                Services
+              </a>
+            </li>
+            <li>
+              <a
+                href="#approach"
+                class="py-2 inline-block text-ink-muted hover:text-ink transition-colors duration-150"
+              >
+                Approach
+              </a>
+            </li>
+            <li>
+              <a
+                href="#contact"
+                class="py-2 inline-block text-hanada hover:text-hanada-dark underline underline-offset-4 decoration-hanada/40 hover:decoration-hanada transition-colors duration-150"
+              >
+                Contact
+              </a>
+            </li>
           </ul>
         </nav>
       </div>
     </header>
-    <!-- Main Section (Hero Banner) -->
-    <section
-      class="bg-cover bg-center h-96"
-      style="
-        background-image: url('https://images.unsplash.com/photo-1542903660-eedba2cda473?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2340&q=80');
-      "
-    >
-      <div
-        class="container mx-auto h-full flex items-center justify-center px-4 backdrop-blur-sm"
-      >
-        <div class="text-center text-white">
-          <h1 class="text-4xl font-bold mb-4">
-            Transform Your Business with Our Expert Software Engineering
-            Solutions
-          </h1>
-          <p class="text-xl mb-6">
-            Your trusted partner in delivering high-quality, scalable, and
-            efficient software solutions
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="bg-paper pt-14 pb-16 sm:pt-20 sm:pb-24">
+        <div class="max-w-6xl mx-auto px-6 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-end">
+            <div class="lg:col-span-8 reveal">
+              <p class="text-xs uppercase tracking-[0.18em] text-ink-muted font-medium mb-6">
+                London &middot; Software Engineering Consultancy
+              </p>
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-normal tracking-[-0.02em] leading-[1.08] text-ink mb-8">
+                Pragmatic software engineering for systems that carry your business.
+              </h1>
+              <p class="text-lg sm:text-xl text-ink-muted leading-relaxed max-w-2xl mb-10">
+                Good Strategy Limited helps organisations design, build, and untangle critical software—from greenfield platforms to long-lived production systems.
+              </p>
+              <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+                <a
+                  href="#contact"
+                  class="inline-flex items-center justify-center bg-hanada text-paper hover:bg-hanada-dark px-6 py-3.5 text-sm font-medium rounded-sm transition-colors duration-150"
+                >
+                  Discuss a project
+                </a>
+                <a
+                  href="mailto:michal@good-strategy.co.uk"
+                  class="text-sm font-medium text-ink underline underline-offset-4 decoration-rule hover:decoration-ink transition-colors duration-150 break-all sm:break-normal"
+                >
+                  michal@good-strategy.co.uk
+                </a>
+              </div>
+            </div>
+
+            <aside aria-label="Consultancy overview" class="lg:col-span-4 border-t border-b border-rule divide-y divide-rule reveal" style="--reveal-delay: 100ms">
+              <div class="py-4">
+                <p class="text-xs uppercase tracking-[0.14em] text-ink-muted font-medium mb-1">
+                  Location
+                </p>
+                <p class="text-sm text-ink font-medium">London, United Kingdom</p>
+              </div>
+              <div class="py-4">
+                <p class="text-xs uppercase tracking-[0.14em] text-ink-muted font-medium mb-1">
+                  Practice
+                </p>
+                <p class="text-sm text-ink font-medium">
+                  Custom Software, Architecture &amp; Advisory
+                </p>
+              </div>
+              <div class="py-4">
+                <p class="text-xs uppercase tracking-[0.14em] text-ink-muted font-medium mb-1">
+                  Registration
+                </p>
+                <p class="text-sm text-ink font-medium">
+                  England &amp; Wales &middot; VAT Registered
+                </p>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Interactive Architectural Plate -->
+          <div class="mt-14 sm:mt-16 bg-white border border-rule rounded-sm overflow-hidden reveal" style="--reveal-delay: 180ms">
+            <div class="px-4 sm:px-6 py-3 border-b border-rule bg-paper/50 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span
+                  id="arch-phase-dot"
+                  class="w-2 h-2 rounded-sm bg-legacy inline-block shrink-0 transition-colors duration-200"
+                  aria-hidden="true"
+                ></span>
+                <span
+                  id="arch-phase-label"
+                  class="text-xs uppercase tracking-[0.14em] text-ink font-medium tabular-figures"
+                >
+                  01 / Legacy coupling
+                </span>
+              </div>
+
+              <div
+                class="inline-flex flex-wrap items-center border border-rule bg-white rounded-sm p-0.5 gap-0.5"
+                role="group"
+                aria-label="Architecture simulation state"
+              >
+                <button
+                  type="button"
+                  data-arch-mode="auto"
+                  aria-pressed="true"
+                  class="px-2.5 py-1 text-xs font-medium rounded-sm border border-ink bg-ink text-paper transition-colors duration-150"
+                >
+                  Auto
+                </button>
+                <button
+                  type="button"
+                  data-arch-mode="tangled"
+                  aria-pressed="false"
+                  class="px-2.5 py-1 text-xs font-medium rounded-sm border border-transparent text-ink-muted hover:text-ink transition-colors duration-150"
+                >
+                  Entangled
+                </button>
+                <button
+                  type="button"
+                  data-arch-mode="untangle"
+                  aria-pressed="false"
+                  class="px-2.5 py-1 text-xs font-medium rounded-sm border border-transparent text-ink-muted hover:text-ink transition-colors duration-150"
+                >
+                  Untangle
+                </button>
+                <button
+                  type="button"
+                  data-arch-mode="built"
+                  aria-pressed="false"
+                  class="px-2.5 py-1 text-xs font-medium rounded-sm border border-transparent text-ink-muted hover:text-ink transition-colors duration-150"
+                >
+                  Built
+                </button>
+              </div>
+            </div>
+
+            <div class="relative w-full h-[290px] sm:h-[360px] lg:h-[380px] bg-white">
+              <canvas
+                id="architecture-canvas"
+                class="block w-full h-full cursor-pointer"
+                role="img"
+                aria-label="Interactive architectural diagram showing tangled legacy software dependencies untangling into a clean layered system with live data flow."
+              ></canvas>
+            </div>
+
+            <div class="px-4 sm:px-6 py-2.5 border-t border-rule bg-paper/40 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+              <p id="arch-inspector" class="font-normal">
+                Hover a node to trace dependencies &middot; Click to untangle or send a pulse
+              </p>
+              <div class="flex items-center gap-4 shrink-0">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-0.5 bg-legacy inline-block" aria-hidden="true"></span>
+                  <span>Legacy cycle</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-0.5 bg-hanada inline-block" aria-hidden="true"></span>
+                  <span>Clean flow</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="services" class="bg-white border-y border-rule py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-6 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-14 sm:mb-16">
+            <div class="lg:col-span-7 reveal">
+              <p class="text-xs uppercase tracking-[0.18em] text-hanada font-semibold mb-4">
+                Services
+              </p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] leading-[1.15] text-ink mb-5">
+                Three ways we work with engineering teams and founders.
+              </h2>
+              <p class="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl">
+                From initial architecture through to production handover, each engagement is scoped around durable engineering outcomes.
+              </p>
+            </div>
+            <figure class="lg:col-span-5 reveal" style="--reveal-delay: 110ms">
+              <img
+                src="images/architecture-services.jpg"
+                alt="Minimalist warm ivory architectural structure framed against a clear deep blue sky"
+                loading="lazy"
+                decoding="async"
+                class="w-full aspect-[16/10] object-cover rounded-sm border border-rule"
+              />
+              <figcaption class="text-[11px] text-ink-muted mt-2">
+                Structural form &mdash; Photo by Jan van der Wolf via Pexels
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="border-t border-rule divide-y divide-rule">
+            <!-- 01 -->
+            <article class="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start reveal" style="--reveal-delay: 60ms">
+              <div class="md:col-span-2">
+                <span class="font-serif text-2xl sm:text-3xl text-ink-muted tabular-figures">01</span>
+              </div>
+              <div class="md:col-span-4">
+                <h3 class="font-serif text-2xl font-medium text-ink leading-snug">
+                  Custom Software Development
+                </h3>
+              </div>
+              <div class="md:col-span-6 space-y-4">
+                <p class="text-base text-ink-muted leading-relaxed">
+                  End-to-end delivery of production software tailored to your domain—from technical specification and core backend systems through to deployment, observability, and clean handover.
+                </p>
+                <p class="text-xs uppercase tracking-[0.12em] text-ink font-medium pt-1">
+                  Backend &amp; API systems &middot; Web applications &middot; Production hardening
+                </p>
+              </div>
+            </article>
+
+            <!-- 02 -->
+            <article class="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start reveal" style="--reveal-delay: 120ms">
+              <div class="md:col-span-2">
+                <span class="font-serif text-2xl sm:text-3xl text-ink-muted tabular-figures">02</span>
+              </div>
+              <div class="md:col-span-4">
+                <h3 class="font-serif text-2xl font-medium text-ink leading-snug">
+                  Software Architecture &amp; System Design
+                </h3>
+              </div>
+              <div class="md:col-span-6 space-y-4">
+                <p class="text-base text-ink-muted leading-relaxed">
+                  Sound technical foundations before early shortcuts turn into structural debt. We design maintainable service boundaries, data models, and pragmatic migration paths for growing systems.
+                </p>
+                <p class="text-xs uppercase tracking-[0.12em] text-ink font-medium pt-1">
+                  System design &middot; Technical due diligence &middot; Legacy modernisation
+                </p>
+              </div>
+            </article>
+
+            <!-- 03 -->
+            <article class="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start reveal" style="--reveal-delay: 180ms">
+              <div class="md:col-span-2">
+                <span class="font-serif text-2xl sm:text-3xl text-ink-muted tabular-figures">03</span>
+              </div>
+              <div class="md:col-span-4">
+                <h3 class="font-serif text-2xl font-medium text-ink leading-snug">
+                  Technical Strategy &amp; Advisory
+                </h3>
+              </div>
+              <div class="md:col-span-6 space-y-4">
+                <p class="text-base text-ink-muted leading-relaxed">
+                  Senior engineering leadership without full-time overhead. Practical guidance on build-vs-buy trade-offs, delivery bottlenecks, cloud infrastructure, and engineering practices.
+                </p>
+                <p class="text-xs uppercase tracking-[0.12em] text-ink font-medium pt-1">
+                  Architecture reviews &middot; Cloud &amp; infrastructure &middot; Engineering roadmaps
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Approach -->
+      <section id="approach" class="bg-ink text-paper py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-6 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div class="lg:col-span-5">
+              <div class="reveal">
+                <p class="text-xs uppercase tracking-[0.18em] text-ink-light-muted font-medium mb-4">
+                  Approach
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] leading-[1.15] text-paper">
+                  Senior execution, clear trade-offs, no agency layers.
+                </h2>
+              </div>
+              <figure class="mt-8 lg:mt-10 reveal" style="--reveal-delay: 120ms">
+                <img
+                  src="images/architecture-approach.jpg"
+                  alt="Modern London concrete and glass architectural facades rising against a deep slate-indigo sky"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full aspect-[16/10] object-cover rounded-sm border border-rule-dark"
+                />
+                <figcaption class="text-[11px] text-ink-light-muted/80 mt-2">
+                  London architecture &mdash; Photo by Hossain Takir via Pexels
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="lg:col-span-7 border-t border-rule-dark divide-y divide-rule-dark">
+              <div class="py-8 first:pt-0 lg:first:pt-8 reveal" style="--reveal-delay: 60ms">
+                <h3 class="font-serif text-xl font-medium text-paper mb-2">
+                  Direct senior involvement
+                </h3>
+                <p class="text-base text-ink-light-muted leading-relaxed">
+                  You work directly with the engineer designing and writing the software—no account managers translating requirements.
+                </p>
+              </div>
+              <div class="py-8 reveal" style="--reveal-delay: 130ms">
+                <h3 class="font-serif text-xl font-medium text-paper mb-2">
+                  Proven reliability over hype
+                </h3>
+                <p class="text-base text-ink-light-muted leading-relaxed">
+                  We favour well-understood tools and straightforward abstractions that your team can operate confidently years from now.
+                </p>
+              </div>
+              <div class="py-8 pb-0 reveal" style="--reveal-delay: 200ms">
+                <h3 class="font-serif text-xl font-medium text-paper mb-2">
+                  Built for clean handover
+                </h3>
+                <p class="text-base text-ink-light-muted leading-relaxed">
+                  Clear documentation, maintainable repositories, and deliberate knowledge transfer so you stay in control of your codebase.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact & Corporate Details -->
+      <section id="contact" class="bg-paper py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-6 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div class="lg:col-span-6 reveal">
+              <p class="text-xs uppercase tracking-[0.18em] text-hanada font-semibold mb-4">
+                Contact
+              </p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] leading-[1.15] text-ink mb-6">
+                Have a system to build or untangle?
+              </h2>
+              <p class="text-base sm:text-lg text-ink-muted leading-relaxed mb-8 max-w-lg">
+                Send a brief note about what you are working on, your timeline, and where you need help. Every enquiry receives a direct reply.
+              </p>
+              <a
+                href="mailto:michal@good-strategy.co.uk"
+                class="inline-flex items-center justify-center bg-hanada text-paper hover:bg-hanada-dark px-6 py-3.5 text-sm font-medium rounded-sm transition-colors duration-150"
+              >
+                Email Good Strategy
+              </a>
+            </div>
+
+            <div class="lg:col-span-6 bg-white border border-rule p-6 sm:p-8 rounded-sm reveal" style="--reveal-delay: 110ms">
+              <h3 class="text-xs uppercase tracking-[0.16em] text-ink-muted font-semibold pb-4 border-b border-rule">
+                Direct Contact &amp; Registered Details
+              </h3>
+              <dl class="divide-y divide-rule">
+                <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4 items-baseline">
+                  <dt class="text-xs uppercase tracking-[0.12em] text-ink-muted font-medium mb-1 sm:mb-0">
+                    Email
+                  </dt>
+                  <dd class="sm:col-span-2 text-sm font-medium text-ink">
+                    <a
+                      href="mailto:michal@good-strategy.co.uk"
+                      class="text-hanada hover:text-hanada-dark underline underline-offset-4 decoration-hanada/40 hover:decoration-hanada break-all transition-colors duration-150"
+                    >
+                      michal@good-strategy.co.uk
+                    </a>
+                  </dd>
+                </div>
+                <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4 items-baseline">
+                  <dt class="text-xs uppercase tracking-[0.12em] text-ink-muted font-medium mb-1 sm:mb-0">
+                    Phone
+                  </dt>
+                  <dd class="sm:col-span-2 text-sm font-medium text-ink tabular-figures">
+                    <a
+                      href="tel:+447824539226"
+                      class="hover:text-hanada transition-colors duration-150"
+                    >
+                      (+44) 07824 539 226
+                    </a>
+                  </dd>
+                </div>
+                <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4 items-baseline">
+                  <dt class="text-xs uppercase tracking-[0.12em] text-ink-muted font-medium mb-1 sm:mb-0">
+                    LinkedIn
+                  </dt>
+                  <dd class="sm:col-span-2 text-sm font-medium text-ink">
+                    <a
+                      href="https://www.linkedin.com/in/michal-mazurek/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-hanada hover:text-hanada-dark underline underline-offset-4 decoration-hanada/40 hover:decoration-hanada transition-colors duration-150"
+                    >
+                      linkedin.com/in/michal-mazurek
+                    </a>
+                  </dd>
+                </div>
+                <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4 items-baseline">
+                  <dt class="text-xs uppercase tracking-[0.12em] text-ink-muted font-medium mb-1 sm:mb-0">
+                    Registered Office
+                  </dt>
+                  <dd class="sm:col-span-2 text-sm text-ink">
+                    124 City Road, London, EC1V 2NX, UK
+                  </dd>
+                </div>
+                <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4 items-baseline">
+                  <dt class="text-xs uppercase tracking-[0.12em] text-ink-muted font-medium mb-1 sm:mb-0">
+                    Company Number
+                  </dt>
+                  <dd class="sm:col-span-2 text-sm font-medium text-ink tabular-figures">
+                    14789828
+                  </dd>
+                </div>
+                <div class="py-4 pb-0 sm:grid sm:grid-cols-3 sm:gap-4 items-baseline">
+                  <dt class="text-xs uppercase tracking-[0.12em] text-ink-muted font-medium mb-1 sm:mb-0">
+                    VAT Number
+                  </dt>
+                  <dd class="sm:col-span-2 text-sm font-medium text-ink tabular-figures">
+                    442072425
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ink text-paper border-t border-rule-dark py-12">
+      <div class="max-w-6xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 reveal">
+        <div class="space-y-1.5">
+          <p class="text-sm text-paper">
+            &copy; 2026 Good Strategy Limited. All rights reserved.
           </p>
-          <a
-            href="#"
-            class="bg-indigo-600 px-6 py-3 text-lg font-semibold rounded"
-            >Get Started Today</a
-          >
+          <p class="text-xs text-ink-light-muted tabular-figures">
+            Registered in England &amp; Wales &middot; Company No. 14789828 &middot; VAT No. 442072425
+          </p>
         </div>
-      </div>
-    </section>
-    <!-- Services Section -->
-    <section id="services" class="bg-white py-12">
-      <div class="container mx-auto px-4">
-        <h2 class="text-3xl font-bold text-center mb-8">Our Services</h2>
-        <p class="text-xl text-gray-700 text-center mb-12">
-          We offer a wide range of software engineering services tailored to
-          your specific needs.
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- Card 1 -->
-          <div class="bg-gray-100 p-6 rounded-lg">
-            <h3 class="text-xl font-semibold mb-4">
-              Custom Software Development
-            </h3>
-            <p class="text-gray-700">
-              We build tailored software solutions from the ground up, ensuring
-              they meet your unique business requirements.
-            </p>
-          </div>
-          <!-- Card 3 -->
-          <div class="bg-gray-100 p-6 rounded-lg">
-            <h3 class="text-xl font-semibold mb-4">
-              Software Architecture & Design
-            </h3>
-            <p class="text-gray-700">
-              Ensure yoursoftware is built on a solid foundation with our expert
-              architecture and design services.
-            </p>
-          </div>
-          <!-- Card 4 -->
-          <div class="bg-gray-100 p-6 rounded-lg">
-            <h3 class="text-xl font-semibold mb-4">IT Consulting & Strategy</h3>
-            <p class="text-gray-700">
-              Leverage our technology expertise to optimize your IT
-              infrastructure and develop strategies for growth.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Contact Us Section -->
-    <section id="contact" class="bg-white py-12">
-      <div class="container mx-auto px-4">
-        <h2 class="text-3xl font-bold text-center mb-8">Get in Touch</h2>
-        <p class="text-xl text-gray-700 text-center mb-12">
-          Ready to start your software engineering journey? Contact us to
-          discuss your project requirements.
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-1 gap-12">
-          <!-- Contact form -->
-          <!-- Additional contact information -->
-          <div class="space-y-6">
-            <div>
-              <h3 class="text-xl font-semibold">Address</h3>
-              <p class="text-gray-700">124 City Road, London, EC1V 2NX, UK</p>
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold">Phone</h3>
-              <p class="text-gray-700">(+44) 07824 539 226</p>
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold">Email</h3>
-              <p class="text-gray-700">mazurek.michal+goodstrategy@gmail.com</p>
-            </div>
-            <div class="flex space-x-4">
+        <nav aria-label="Footer">
+          <ul class="flex flex-wrap items-center gap-6 text-sm text-ink-light-muted">
+            <li>
+              <a href="#services" class="hover:text-paper transition-colors duration-150">
+                Services
+              </a>
+            </li>
+            <li>
+              <a href="#approach" class="hover:text-paper transition-colors duration-150">
+                Approach
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="hover:text-paper transition-colors duration-150">
+                Contact
+              </a>
+            </li>
+            <li>
               <a
                 href="https://www.linkedin.com/in/michal-mazurek/"
-                class="text-indigo-600"
-                >LinkedIn</a
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-paper transition-colors duration-150"
               >
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Footer -->
-    <footer class="bg-gray-800 py-6">
-      <div class="container mx-auto px-4 text-center text-white">
-        <p class="text-lg">
-          © 2025 Good Strategy Limited. All rights reserved.
-        </p>
-        <div class="mt-4 space-x-4">Company number: 14789828</div>
-        <ul class="mt-4 flex justify-center space-x-4">
-          <li><a href="#services">Services</a></li>
-          <li><a href="#contact">Contact Us</a></li>
-        </ul>
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </nav>
       </div>
     </footer>
+    <script src="architecture-canvas.js" defer></script>
+    <script src="scroll-reveal.js" defer></script>
   </body>
 </html>
