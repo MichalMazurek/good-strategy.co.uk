@@ -33,7 +33,7 @@
         document.documentElement.classList.add("js-reveal");
       }
     </script>
-    <link href="style.css" rel="stylesheet" />
+    <link href="style.css?v=3" rel="stylesheet" />
   </head>
   <body id="top" class="bg-paper text-ink font-sans antialiased">
     <a
@@ -43,9 +43,9 @@
       Skip to content
     </a>
 
-    <!-- Header -->
-    <header class="bg-paper border-b border-rule">
-      <div class="max-w-6xl mx-auto px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
+    <!-- Sticky Header + Scroll Datum Bar -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-rule">
+      <div class="max-w-6xl mx-auto px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
         <a href="#top" class="inline-flex items-baseline gap-2 group">
           <span class="font-serif text-xl sm:text-2xl font-medium tracking-tight text-ink">
             Good Strategy
@@ -83,24 +83,27 @@
           </ul>
         </nav>
       </div>
+      <div class="h-[2px] w-full bg-transparent overflow-hidden" aria-hidden="true">
+        <div class="scroll-progress-bar h-full w-full bg-hanada"></div>
+      </div>
     </header>
 
     <main id="main">
-      <!-- Hero -->
-      <section class="bg-paper pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <!-- Hero: First-Viewport Split (Message + Interactive Untangling Specimen) -->
+      <section class="bg-paper pt-10 pb-14 sm:pt-14 sm:pb-20">
         <div class="max-w-6xl mx-auto px-6 sm:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-end">
-            <div class="lg:col-span-8 reveal">
-              <p class="text-xs uppercase tracking-[0.18em] text-ink-muted font-medium mb-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+            <div class="lg:col-span-5">
+              <p class="text-xs uppercase tracking-[0.18em] text-ink-muted font-medium mb-5">
                 London &middot; Software Engineering Consultancy
               </p>
-              <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-normal tracking-[-0.02em] leading-[1.08] text-ink mb-8">
+              <h1 class="font-serif text-3xl sm:text-4xl xl:text-[2.85rem] font-normal tracking-[-0.02em] leading-[1.09] text-ink mb-6">
                 Pragmatic software engineering for systems that carry your business.
               </h1>
-              <p class="text-lg sm:text-xl text-ink-muted leading-relaxed max-w-2xl mb-10">
+              <p class="text-base sm:text-lg text-ink-muted leading-relaxed mb-8">
                 Good Strategy Limited helps organisations design, build, and untangle critical software—from greenfield platforms to long-lived production systems.
               </p>
-              <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
                 <a
                   href="#contact"
                   class="inline-flex items-center justify-center bg-hanada text-paper hover:bg-hanada-dark px-6 py-3.5 text-sm font-medium rounded-sm transition-colors duration-150"
@@ -114,113 +117,131 @@
                   michal@good-strategy.co.uk
                 </a>
               </div>
+
+              <dl class="mt-8 pt-5 border-t border-rule grid grid-cols-3 gap-4">
+                <div>
+                  <dt class="text-[11px] uppercase tracking-[0.12em] text-ink-muted font-medium mb-0.5">
+                    Location
+                  </dt>
+                  <dd class="text-xs sm:text-sm text-ink font-medium">
+                    London, UK
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-[11px] uppercase tracking-[0.12em] text-ink-muted font-medium mb-0.5">
+                    Practice
+                  </dt>
+                  <dd class="text-xs sm:text-sm text-ink font-medium">
+                    Build &amp; Untangle
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-[11px] uppercase tracking-[0.12em] text-ink-muted font-medium mb-0.5">
+                    Status
+                  </dt>
+                  <dd class="text-xs sm:text-sm text-ink font-medium">
+                    VAT Registered
+                  </dd>
+                </div>
+              </dl>
             </div>
 
-            <aside aria-label="Consultancy overview" class="lg:col-span-4 border-t border-b border-rule divide-y divide-rule reveal" style="--reveal-delay: 100ms">
-              <div class="py-4">
-                <p class="text-xs uppercase tracking-[0.14em] text-ink-muted font-medium mb-1">
-                  Location
-                </p>
-                <p class="text-sm text-ink font-medium">London, United Kingdom</p>
-              </div>
-              <div class="py-4">
-                <p class="text-xs uppercase tracking-[0.14em] text-ink-muted font-medium mb-1">
-                  Practice
-                </p>
-                <p class="text-sm text-ink font-medium">
-                  Custom Software, Architecture &amp; Advisory
-                </p>
-              </div>
-              <div class="py-4">
-                <p class="text-xs uppercase tracking-[0.14em] text-ink-muted font-medium mb-1">
-                  Registration
-                </p>
-                <p class="text-sm text-ink font-medium">
-                  England &amp; Wales &middot; VAT Registered
-                </p>
-              </div>
-            </aside>
-          </div>
+            <!-- Interactive Untangling Architectural Plate -->
+            <div id="arch-plate" class="lg:col-span-7 bg-white border border-rule rounded-sm overflow-hidden">
+              <div class="px-4 sm:px-5 py-3 border-b border-rule bg-paper/50 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span
+                    id="arch-phase-dot"
+                    class="w-2 h-2 rounded-sm bg-legacy inline-block shrink-0 transition-colors duration-200"
+                    aria-hidden="true"
+                  ></span>
+                  <span
+                    id="arch-phase-label"
+                    class="text-xs uppercase tracking-[0.14em] text-ink font-medium tabular-figures whitespace-nowrap"
+                  >
+                    01 / Legacy coupling
+                  </span>
+                </div>
 
-          <!-- Interactive Architectural Plate -->
-          <div class="mt-14 sm:mt-16 bg-white border border-rule rounded-sm overflow-hidden reveal" style="--reveal-delay: 180ms">
-            <div class="px-4 sm:px-6 py-3 border-b border-rule bg-paper/50 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <span
-                  id="arch-phase-dot"
-                  class="w-2 h-2 rounded-sm bg-legacy inline-block shrink-0 transition-colors duration-200"
-                  aria-hidden="true"
-                ></span>
-                <span
-                  id="arch-phase-label"
-                  class="text-xs uppercase tracking-[0.14em] text-ink font-medium tabular-figures"
-                >
-                  01 / Legacy coupling
-                </span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <div
+                    class="inline-flex flex-wrap items-center border border-rule bg-white rounded-sm p-0.5 gap-0.5"
+                    role="group"
+                    aria-label="Architecture simulation state"
+                  >
+                    <button
+                      type="button"
+                      data-arch-mode="auto"
+                      aria-pressed="true"
+                      class="px-2.5 py-1 text-xs font-medium rounded-sm border border-ink bg-ink text-paper transition-colors duration-150"
+                    >
+                      Auto
+                    </button>
+                    <button
+                      type="button"
+                      data-arch-mode="tangled"
+                      aria-pressed="false"
+                      class="px-2.5 py-1 text-xs font-medium rounded-sm border border-transparent text-ink-muted hover:text-ink transition-colors duration-150"
+                    >
+                      Entangled
+                    </button>
+                    <button
+                      type="button"
+                      data-arch-mode="untangle"
+                      aria-pressed="false"
+                      class="px-2.5 py-1 text-xs font-medium rounded-sm border border-transparent text-ink-muted hover:text-ink transition-colors duration-150"
+                    >
+                      Untangle
+                    </button>
+                    <button
+                      type="button"
+                      data-arch-mode="built"
+                      aria-pressed="false"
+                      class="px-2.5 py-1 text-xs font-medium rounded-sm border border-transparent text-ink-muted hover:text-ink transition-colors duration-150"
+                    >
+                      Built
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    id="arch-play-toggle"
+                    aria-pressed="false"
+                    class="px-2.5 py-1 text-xs font-medium rounded-sm border border-rule bg-white text-ink-muted hover:text-ink hover:border-ink-muted transition-colors duration-150"
+                  >
+                    Pause
+                  </button>
+                </div>
               </div>
 
-              <div
-                class="inline-flex flex-wrap items-center border border-rule bg-white rounded-sm p-0.5 gap-0.5"
-                role="group"
-                aria-label="Architecture simulation state"
-              >
-                <button
-                  type="button"
-                  data-arch-mode="auto"
-                  aria-pressed="true"
-                  class="px-2.5 py-1 text-xs font-medium rounded-sm border border-ink bg-ink text-paper transition-colors duration-150"
-                >
-                  Auto
-                </button>
-                <button
-                  type="button"
-                  data-arch-mode="tangled"
-                  aria-pressed="false"
-                  class="px-2.5 py-1 text-xs font-medium rounded-sm border border-transparent text-ink-muted hover:text-ink transition-colors duration-150"
-                >
-                  Entangled
-                </button>
-                <button
-                  type="button"
-                  data-arch-mode="untangle"
-                  aria-pressed="false"
-                  class="px-2.5 py-1 text-xs font-medium rounded-sm border border-transparent text-ink-muted hover:text-ink transition-colors duration-150"
-                >
-                  Untangle
-                </button>
-                <button
-                  type="button"
-                  data-arch-mode="built"
-                  aria-pressed="false"
-                  class="px-2.5 py-1 text-xs font-medium rounded-sm border border-transparent text-ink-muted hover:text-ink transition-colors duration-150"
-                >
-                  Built
-                </button>
+              <div class="relative w-full h-[300px] sm:h-[380px] lg:h-[420px] bg-white">
+                <canvas
+                  id="architecture-canvas"
+                  tabindex="0"
+                  class="block w-full h-full cursor-pointer"
+                  role="img"
+                  aria-label="Interactive architectural diagram showing tangled legacy software dependencies untangling into a clean layered system with live data flow. Use left and right arrow keys to inspect nodes."
+                ></canvas>
               </div>
-            </div>
 
-            <div class="relative w-full h-[290px] sm:h-[360px] lg:h-[380px] bg-white">
-              <canvas
-                id="architecture-canvas"
-                class="block w-full h-full cursor-pointer"
-                role="img"
-                aria-label="Interactive architectural diagram showing tangled legacy software dependencies untangling into a clean layered system with live data flow."
-              ></canvas>
-            </div>
-
-            <div class="px-4 sm:px-6 py-2.5 border-t border-rule bg-paper/40 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
-              <p id="arch-inspector" class="font-normal">
-                Hover a node to trace dependencies &middot; Click to untangle or send a pulse
-              </p>
-              <div class="flex items-center gap-4 shrink-0">
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="w-2.5 h-0.5 bg-legacy inline-block" aria-hidden="true"></span>
-                  <span>Legacy cycle</span>
-                </span>
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="w-2.5 h-0.5 bg-hanada inline-block" aria-hidden="true"></span>
-                  <span>Clean flow</span>
-                </span>
+              <div class="px-4 sm:px-5 py-2.5 border-t border-rule bg-paper/40 space-y-1.5 text-xs">
+                <p id="arch-inspector" class="font-normal text-ink truncate leading-5">
+                  Hover or focus a node to trace routes &middot; Click to untangle or pulse
+                </p>
+                <div class="flex items-center justify-between gap-3 text-ink-muted leading-5">
+                  <p id="arch-metrics" class="tabular-figures truncate">
+                    20 cycles &middot; 16 nodes
+                  </p>
+                  <div class="flex items-center gap-4 shrink-0 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-0.5 bg-legacy inline-block" aria-hidden="true"></span>
+                      <span>Legacy cycle</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2.5 h-0.5 bg-hanada inline-block" aria-hidden="true"></span>
+                      <span>Clean flow</span>
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -228,7 +249,7 @@
       </section>
 
       <!-- Selected Clients -->
-      <section aria-labelledby="clients-heading" class="bg-paper border-t border-rule py-12 sm:py-16">
+      <section aria-labelledby="clients-heading" class="bg-paper border-t border-rule py-10 sm:py-14">
         <div class="max-w-6xl mx-auto px-6 sm:px-8">
           <h2
             id="clients-heading"
@@ -326,7 +347,7 @@
         </div>
       </section>
 
-      <!-- Services -->
+      <!-- Services: Opener Image + Expanding 3-Panel Showcase -->
       <section id="services" class="bg-white border-y border-rule py-20 sm:py-28">
         <div class="max-w-6xl mx-auto px-6 sm:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-14 sm:mb-16">
@@ -338,94 +359,225 @@
                 Three ways we work with engineering teams and founders.
               </h2>
               <p class="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl">
-                From initial architecture through to production handover, each engagement is scoped around durable engineering outcomes.
+                From initial architecture through to production handover, select a capability below to inspect how each engagement is structured.
               </p>
             </div>
             <figure class="lg:col-span-5 reveal" style="--reveal-delay: 110ms">
-              <img
-                src="images/architecture-services.jpg"
-                alt="Minimalist warm ivory architectural structure framed against a clear deep blue sky"
-                loading="lazy"
-                decoding="async"
-                class="w-full aspect-[16/10] object-cover rounded-sm border border-rule"
-              />
+              <div class="overflow-hidden rounded-sm border border-rule">
+                <img
+                  src="images/architecture-services.jpg"
+                  alt="Minimalist warm ivory architectural structure framed against a clear deep blue sky"
+                  loading="lazy"
+                  decoding="async"
+                  class="reveal-image w-full aspect-[16/10] object-cover"
+                />
+              </div>
               <figcaption class="text-[11px] text-ink-muted mt-2">
                 Structural form &mdash; Photo by Jan van der Wolf via Pexels
               </figcaption>
             </figure>
           </div>
 
-          <div class="border-t border-rule divide-y divide-rule">
-            <!-- 01 -->
-            <article class="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start reveal" style="--reveal-delay: 60ms">
-              <div class="md:col-span-2">
-                <span class="font-serif text-2xl sm:text-3xl text-ink-muted tabular-figures">01</span>
-              </div>
-              <div class="md:col-span-4">
-                <h3 class="font-serif text-2xl font-medium text-ink leading-snug">
-                  Custom Software Development
-                </h3>
-              </div>
-              <div class="md:col-span-6 space-y-4">
-                <p class="text-base text-ink-muted leading-relaxed">
-                  End-to-end delivery of production software tailored to your domain—from technical specification and core backend systems through to deployment, observability, and clean handover.
-                </p>
-                <p class="text-xs uppercase tracking-[0.12em] text-ink font-medium pt-1">
-                  Backend &amp; API systems &middot; Web applications &middot; Production hardening
-                </p>
+          <!-- Expanding 3-Panel Layout -->
+          <div
+            class="service-panels flex flex-col lg:flex-row gap-4 lg:gap-5 items-stretch reveal"
+            style="--reveal-delay: 80ms"
+          >
+            <!-- Panel 01 -->
+            <article
+              data-service-panel
+              data-panel-tone="light"
+              data-expanded="true"
+              class="service-panel border rounded-sm flex flex-col justify-between lg:min-h-[370px]"
+            >
+              <button
+                type="button"
+                data-service-trigger
+                aria-expanded="true"
+                aria-controls="service-body-1"
+                class="w-full text-left p-6 lg:p-7 flex flex-col justify-between gap-6 focus-visible:outline-offset-[-2px]"
+              >
+                <div class="w-full flex items-center justify-between gap-4">
+                  <span class="panel-num font-serif text-2xl sm:text-3xl text-ink-muted tabular-figures">
+                    01
+                  </span>
+                  <span
+                    class="panel-chevron service-panel-chevron inline-flex items-center justify-center w-6 h-6 text-ink-muted text-lg leading-none"
+                    aria-hidden="true"
+                  >
+                    +
+                  </span>
+                </div>
+                <div class="w-full flex items-end justify-between gap-4">
+                  <h3 class="panel-title font-serif text-xl sm:text-2xl font-medium text-ink leading-snug">
+                    Custom Software Development
+                  </h3>
+                  <svg
+                    class="panel-illustration w-11 h-11 shrink-0 text-hanada hidden sm:block"
+                    viewBox="0 0 44 44"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="6" width="14" height="14" stroke="currentColor" stroke-width="1.4" />
+                    <rect x="26" y="6" width="14" height="14" stroke="currentColor" stroke-width="1.4" />
+                    <rect x="15" y="24" width="14" height="14" stroke="currentColor" stroke-width="1.4" />
+                    <path d="M18 13H26M11 20V31H15M33 20V31H29" stroke="currentColor" stroke-width="1.2" />
+                  </svg>
+                </div>
+              </button>
+
+              <div id="service-body-1" class="service-panel-body" aria-hidden="false">
+                <div class="service-panel-inner px-6 pb-6 lg:px-7 lg:pb-7 pt-2 border-t border-rule/60">
+                  <p class="panel-copy text-sm sm:text-base text-ink-muted leading-relaxed mb-5">
+                    End-to-end delivery of production software tailored to your domain—from technical specification and core backend systems through to deployment, observability, and clean handover.
+                  </p>
+                  <p class="panel-scope text-xs uppercase tracking-[0.12em] text-ink font-medium mb-6">
+                    Backend &amp; API systems &middot; Web applications &middot; Production hardening
+                  </p>
+                  <a
+                    href="#contact"
+                    class="panel-cta inline-flex items-center gap-2 text-sm font-medium text-hanada hover:text-hanada-dark underline underline-offset-4 decoration-current/40 hover:decoration-current transition-colors duration-150"
+                  >
+                    Discuss this scope &rarr;
+                  </a>
+                </div>
               </div>
             </article>
 
-            <!-- 02 -->
-            <article class="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start reveal" style="--reveal-delay: 120ms">
-              <div class="md:col-span-2">
-                <span class="font-serif text-2xl sm:text-3xl text-ink-muted tabular-figures">02</span>
-              </div>
-              <div class="md:col-span-4">
-                <h3 class="font-serif text-2xl font-medium text-ink leading-snug">
-                  Software Architecture &amp; System Design
-                </h3>
-              </div>
-              <div class="md:col-span-6 space-y-4">
-                <p class="text-base text-ink-muted leading-relaxed">
-                  Sound technical foundations before early shortcuts turn into structural debt. We design maintainable service boundaries, data models, and pragmatic migration paths for growing systems.
-                </p>
-                <p class="text-xs uppercase tracking-[0.12em] text-ink font-medium pt-1">
-                  System design &middot; Technical due diligence &middot; Legacy modernisation
-                </p>
+            <!-- Panel 02 -->
+            <article
+              data-service-panel
+              data-panel-tone="light"
+              data-expanded="false"
+              class="service-panel border rounded-sm flex flex-col justify-between lg:min-h-[370px]"
+            >
+              <button
+                type="button"
+                data-service-trigger
+                aria-expanded="false"
+                aria-controls="service-body-2"
+                class="w-full text-left p-6 lg:p-7 flex flex-col justify-between gap-6 focus-visible:outline-offset-[-2px]"
+              >
+                <div class="w-full flex items-center justify-between gap-4">
+                  <span class="panel-num font-serif text-2xl sm:text-3xl text-ink-muted tabular-figures">
+                    02
+                  </span>
+                  <span
+                    class="panel-chevron service-panel-chevron inline-flex items-center justify-center w-6 h-6 text-ink-muted text-lg leading-none"
+                    aria-hidden="true"
+                  >
+                    +
+                  </span>
+                </div>
+                <div class="w-full flex items-end justify-between gap-4">
+                  <h3 class="panel-title font-serif text-xl sm:text-2xl font-medium text-ink leading-snug">
+                    Software Architecture &amp; System Design
+                  </h3>
+                  <svg
+                    class="panel-illustration w-11 h-11 shrink-0 text-hanada hidden sm:block"
+                    viewBox="0 0 44 44"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <rect x="6" y="7" width="32" height="8" stroke="currentColor" stroke-width="1.4" />
+                    <rect x="6" y="18" width="32" height="8" stroke="currentColor" stroke-width="1.4" />
+                    <rect x="6" y="29" width="32" height="8" stroke="currentColor" stroke-width="1.4" />
+                    <line x1="22" y1="15" x2="22" y2="18" stroke="currentColor" stroke-width="1.4" />
+                    <line x1="22" y1="26" x2="22" y2="29" stroke="currentColor" stroke-width="1.4" />
+                  </svg>
+                </div>
+              </button>
+
+              <div id="service-body-2" class="service-panel-body" aria-hidden="true">
+                <div class="service-panel-inner px-6 pb-6 lg:px-7 lg:pb-7 pt-2 border-t border-rule/60">
+                  <p class="panel-copy text-sm sm:text-base text-ink-muted leading-relaxed mb-5">
+                    Sound technical foundations before early shortcuts turn into structural debt. We design maintainable service boundaries, data models, and pragmatic migration paths for growing systems.
+                  </p>
+                  <p class="panel-scope text-xs uppercase tracking-[0.12em] text-ink font-medium mb-6">
+                    System design &middot; Technical due diligence &middot; Legacy modernisation
+                  </p>
+                  <a
+                    href="#contact"
+                    tabindex="-1"
+                    class="panel-cta inline-flex items-center gap-2 text-sm font-medium text-hanada hover:text-hanada-dark underline underline-offset-4 decoration-current/40 hover:decoration-current transition-colors duration-150"
+                  >
+                    Discuss this scope &rarr;
+                  </a>
+                </div>
               </div>
             </article>
 
-            <!-- 03 -->
-            <article class="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start reveal" style="--reveal-delay: 180ms">
-              <div class="md:col-span-2">
-                <span class="font-serif text-2xl sm:text-3xl text-ink-muted tabular-figures">03</span>
-              </div>
-              <div class="md:col-span-4">
-                <h3 class="font-serif text-2xl font-medium text-ink leading-snug">
-                  Technical Strategy &amp; Advisory
-                </h3>
-              </div>
-              <div class="md:col-span-6 space-y-4">
-                <p class="text-base text-ink-muted leading-relaxed">
-                  Senior engineering leadership without full-time overhead. Practical guidance on build-vs-buy trade-offs, delivery bottlenecks, cloud infrastructure, and engineering practices.
-                </p>
-                <p class="text-xs uppercase tracking-[0.12em] text-ink font-medium pt-1">
-                  Architecture reviews &middot; Cloud &amp; infrastructure &middot; Engineering roadmaps
-                </p>
+            <!-- Panel 03 (Signature Hanadairo Active Surface) -->
+            <article
+              data-service-panel
+              data-panel-tone="hanada"
+              data-expanded="false"
+              class="service-panel border rounded-sm flex flex-col justify-between lg:min-h-[370px]"
+            >
+              <button
+                type="button"
+                data-service-trigger
+                aria-expanded="false"
+                aria-controls="service-body-3"
+                class="w-full text-left p-6 lg:p-7 flex flex-col justify-between gap-6 focus-visible:outline-offset-[-2px]"
+              >
+                <div class="w-full flex items-center justify-between gap-4">
+                  <span class="panel-num font-serif text-2xl sm:text-3xl text-ink-muted tabular-figures">
+                    03
+                  </span>
+                  <span
+                    class="panel-chevron service-panel-chevron inline-flex items-center justify-center w-6 h-6 text-ink-muted text-lg leading-none"
+                    aria-hidden="true"
+                  >
+                    +
+                  </span>
+                </div>
+                <div class="w-full flex items-end justify-between gap-4">
+                  <h3 class="panel-title font-serif text-xl sm:text-2xl font-medium text-ink leading-snug">
+                    Technical Strategy &amp; Advisory
+                  </h3>
+                  <svg
+                    class="panel-illustration w-11 h-11 shrink-0 text-hanada hidden sm:block"
+                    viewBox="0 0 44 44"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <circle cx="22" cy="22" r="15" stroke="currentColor" stroke-width="1.4" />
+                    <path d="M22 10V14M22 30V34M10 22H14M30 22H34" stroke="currentColor" stroke-width="1.3" />
+                    <path d="M18 26L20.5 20.5L26 18L23.5 23.5L18 26Z" stroke="currentColor" stroke-width="1.3" />
+                  </svg>
+                </div>
+              </button>
+
+              <div id="service-body-3" class="service-panel-body" aria-hidden="true">
+                <div class="service-panel-inner px-6 pb-6 lg:px-7 lg:pb-7 pt-2 border-t border-white/20">
+                  <p class="panel-copy text-sm sm:text-base text-ink-muted leading-relaxed mb-5">
+                    Senior engineering leadership without full-time overhead. Practical guidance on build-vs-buy trade-offs, delivery bottlenecks, cloud infrastructure, and engineering practices.
+                  </p>
+                  <p class="panel-scope text-xs uppercase tracking-[0.12em] text-ink font-medium mb-6">
+                    Architecture reviews &middot; Cloud &amp; infrastructure &middot; Engineering roadmaps
+                  </p>
+                  <a
+                    href="#contact"
+                    tabindex="-1"
+                    class="panel-cta inline-flex items-center gap-2 text-sm font-medium text-hanada underline underline-offset-4 decoration-current/50 hover:decoration-current transition-colors duration-150"
+                  >
+                    Discuss this scope &rarr;
+                  </a>
+                </div>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Approach -->
+      <!-- Approach: Connected Dark Hanada-Ink Scene -->
       <section id="approach" class="bg-ink text-paper py-20 sm:py-28">
         <div class="max-w-6xl mx-auto px-6 sm:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div class="lg:col-span-5">
               <div class="reveal">
-                <p class="text-xs uppercase tracking-[0.18em] text-ink-light-muted font-medium mb-4">
+                <p class="text-xs uppercase tracking-[0.18em] text-hanada-light font-medium mb-4">
                   Approach
                 </p>
                 <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] leading-[1.15] text-paper">
@@ -433,43 +585,170 @@
                 </h2>
               </div>
               <figure class="mt-8 lg:mt-10 reveal" style="--reveal-delay: 120ms">
-                <img
-                  src="images/architecture-approach.jpg"
-                  alt="Modern London concrete and glass architectural facades rising against a deep slate-indigo sky"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full aspect-[16/10] object-cover rounded-sm border border-rule-dark"
-                />
+                <div class="overflow-hidden rounded-sm border border-rule-dark">
+                  <img
+                    src="images/architecture-approach.jpg"
+                    alt="Modern London concrete and glass architectural facades rising against a deep slate-indigo sky"
+                    loading="lazy"
+                    decoding="async"
+                    class="reveal-image w-full aspect-[16/10] object-cover"
+                  />
+                </div>
                 <figcaption class="text-[11px] text-ink-light-muted/80 mt-2">
                   London architecture &mdash; Photo by Hossain Takir via Pexels
                 </figcaption>
               </figure>
             </div>
 
-            <div class="lg:col-span-7 border-t border-rule-dark divide-y divide-rule-dark">
-              <div class="py-8 first:pt-0 lg:first:pt-8 reveal" style="--reveal-delay: 60ms">
-                <h3 class="font-serif text-xl font-medium text-paper mb-2">
-                  Direct senior involvement
-                </h3>
-                <p class="text-base text-ink-light-muted leading-relaxed">
-                  You work directly with the engineer designing and writing the software—no account managers translating requirements.
-                </p>
-              </div>
-              <div class="py-8 reveal" style="--reveal-delay: 130ms">
-                <h3 class="font-serif text-xl font-medium text-paper mb-2">
-                  Proven reliability over hype
-                </h3>
-                <p class="text-base text-ink-light-muted leading-relaxed">
-                  We favour well-understood tools and straightforward abstractions that your team can operate confidently years from now.
-                </p>
-              </div>
-              <div class="py-8 pb-0 reveal" style="--reveal-delay: 200ms">
-                <h3 class="font-serif text-xl font-medium text-paper mb-2">
-                  Built for clean handover
-                </h3>
-                <p class="text-base text-ink-light-muted leading-relaxed">
-                  Clear documentation, maintainable repositories, and deliberate knowledge transfer so you stay in control of your codebase.
-                </p>
+            <div class="lg:col-span-7 relative pl-8 sm:pl-10">
+              <!-- Connected vertical SVG rail -->
+              <svg
+                class="absolute left-0 top-6 bottom-6 w-6 h-[calc(100%-3rem)] pointer-events-none"
+                viewBox="0 0 24 300"
+                preserveAspectRatio="none"
+                fill="none"
+                aria-hidden="true"
+              >
+                <line
+                  x1="12"
+                  y1="20"
+                  x2="12"
+                  y2="280"
+                  stroke="#223645"
+                  stroke-width="1.5"
+                />
+                <line
+                  id="approach-rail-active"
+                  class="approach-rail-line"
+                  x1="12"
+                  y1="20"
+                  x2="12"
+                  y2="280"
+                  pathLength="100"
+                  stroke="#6CB8D6"
+                  stroke-width="2"
+                  stroke-dasharray="100"
+                  stroke-dashoffset="84"
+                />
+                <circle
+                  data-approach-node
+                  cx="12"
+                  cy="44"
+                  r="4.5"
+                  fill="#6CB8D6"
+                  stroke="#6CB8D6"
+                  stroke-width="1.5"
+                />
+                <circle
+                  data-approach-node
+                  cx="12"
+                  cy="150"
+                  r="4.5"
+                  fill="#0F1E29"
+                  stroke="#223645"
+                  stroke-width="1.5"
+                />
+                <circle
+                  data-approach-node
+                  cx="12"
+                  cy="256"
+                  r="4.5"
+                  fill="#0F1E29"
+                  stroke="#223645"
+                  stroke-width="1.5"
+                />
+              </svg>
+
+              <div class="space-y-4">
+                <div
+                  data-approach-step
+                  data-active="true"
+                  class="approach-step border border-rule-dark rounded-sm reveal"
+                  style="--reveal-delay: 60ms"
+                >
+                  <button
+                    type="button"
+                    data-approach-trigger
+                    aria-pressed="true"
+                    class="w-full text-left p-6 focus-visible:outline-offset-[-2px]"
+                  >
+                    <div class="flex items-baseline justify-between gap-4 mb-2">
+                      <span class="approach-step-kicker text-xs uppercase tracking-[0.16em] text-ink-light-muted font-medium tabular-figures">
+                        01 / Principle
+                      </span>
+                      <span class="text-xs text-ink-light-muted">Direct delivery</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-paper mb-2">
+                      Direct senior involvement
+                    </h3>
+                    <p class="text-base text-ink-light-muted leading-relaxed mb-3">
+                      You work directly with the engineer designing and writing the software—no account managers translating requirements.
+                    </p>
+                    <p class="text-xs text-ink-light-muted/80">
+                      Direct Slack, Git, and pairing with the principal engineer.
+                    </p>
+                  </button>
+                </div>
+
+                <div
+                  data-approach-step
+                  data-active="false"
+                  class="approach-step border border-rule-dark rounded-sm reveal"
+                  style="--reveal-delay: 130ms"
+                >
+                  <button
+                    type="button"
+                    data-approach-trigger
+                    aria-pressed="false"
+                    class="w-full text-left p-6 focus-visible:outline-offset-[-2px]"
+                  >
+                    <div class="flex items-baseline justify-between gap-4 mb-2">
+                      <span class="approach-step-kicker text-xs uppercase tracking-[0.16em] text-ink-light-muted font-medium tabular-figures">
+                        02 / Principle
+                      </span>
+                      <span class="text-xs text-ink-light-muted">Longevity</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-paper mb-2">
+                      Proven reliability over hype
+                    </h3>
+                    <p class="text-base text-ink-light-muted leading-relaxed mb-3">
+                      We favour well-understood tools and straightforward abstractions that your team can operate confidently years from now.
+                    </p>
+                    <p class="text-xs text-ink-light-muted/80">
+                      Clear, observable primitives chosen for multi-year maintainability.
+                    </p>
+                  </button>
+                </div>
+
+                <div
+                  data-approach-step
+                  data-active="false"
+                  class="approach-step border border-rule-dark rounded-sm reveal"
+                  style="--reveal-delay: 200ms"
+                >
+                  <button
+                    type="button"
+                    data-approach-trigger
+                    aria-pressed="false"
+                    class="w-full text-left p-6 focus-visible:outline-offset-[-2px]"
+                  >
+                    <div class="flex items-baseline justify-between gap-4 mb-2">
+                      <span class="approach-step-kicker text-xs uppercase tracking-[0.16em] text-ink-light-muted font-medium tabular-figures">
+                        03 / Principle
+                      </span>
+                      <span class="text-xs text-ink-light-muted">Ownership</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-paper mb-2">
+                      Built for clean handover
+                    </h3>
+                    <p class="text-base text-ink-light-muted leading-relaxed mb-3">
+                      Clear documentation, maintainable repositories, and deliberate knowledge transfer so you stay in control of your codebase.
+                    </p>
+                    <p class="text-xs text-ink-light-muted/80">
+                      Architecture decision records, runbooks, and team walkthroughs.
+                    </p>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -490,12 +769,26 @@
               <p class="text-base sm:text-lg text-ink-muted leading-relaxed mb-8 max-w-lg">
                 Send a brief note about what you are working on, your timeline, and where you need help. Every enquiry receives a direct reply.
               </p>
-              <a
-                href="mailto:michal@good-strategy.co.uk"
-                class="inline-flex items-center justify-center bg-hanada text-paper hover:bg-hanada-dark px-6 py-3.5 text-sm font-medium rounded-sm transition-colors duration-150"
-              >
-                Email Good Strategy
-              </a>
+              <div class="flex flex-wrap items-center gap-3">
+                <a
+                  href="mailto:michal@good-strategy.co.uk"
+                  class="inline-flex items-center justify-center bg-hanada text-paper hover:bg-hanada-dark px-6 py-3.5 text-sm font-medium rounded-sm transition-colors duration-150"
+                >
+                  Email Good Strategy
+                </a>
+                <button
+                  type="button"
+                  id="copy-email-btn"
+                  class="inline-flex items-center justify-center bg-white border border-rule text-ink hover:border-hanada hover:text-hanada px-5 py-3.5 text-sm font-medium rounded-sm transition-colors duration-150"
+                >
+                  Copy email
+                </button>
+              </div>
+              <p
+                id="copy-email-status"
+                class="text-xs text-hanada mt-3 min-h-[1rem]"
+                aria-live="polite"
+              ></p>
             </div>
 
             <div class="lg:col-span-6 bg-white border border-rule p-6 sm:p-8 rounded-sm reveal" style="--reveal-delay: 110ms">
@@ -617,7 +910,7 @@
         </nav>
       </div>
     </footer>
-    <script src="architecture-canvas.js" defer></script>
-    <script src="scroll-reveal.js" defer></script>
+    <script src="architecture-canvas.js?v=3" defer></script>
+    <script src="motion-interactions.js?v=3" defer></script>
   </body>
 </html>

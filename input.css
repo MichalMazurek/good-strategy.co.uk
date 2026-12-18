@@ -11,19 +11,6 @@
     color: #0F1E29;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-    }
-  }
-
   body {
     font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
     line-height: 1.6;
@@ -40,36 +27,211 @@
   }
 }
 
-@layer components {
-  html.js-reveal .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  html.js-reveal .reveal:not(.is-visible) {
-    will-change: opacity, transform;
-  }
-
-  html.js-reveal .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html.js-reveal .reveal {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-  }
-}
-
 @layer utilities {
   .tabular-figures {
     font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Header scroll-progress datum bar */
+.scroll-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  will-change: transform;
+}
+
+/* Progressive scroll-reveal */
+html.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js-reveal .reveal:not(.is-visible) {
+  will-change: opacity, transform;
+}
+
+html.js-reveal .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Calm architectural image settling inside reveal containers */
+html.js-reveal .reveal .reveal-image {
+  transform: scale(1.03);
+  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js-reveal .reveal.is-visible .reveal-image {
+  transform: scale(1);
+}
+
+/* Expanding 3-panel Services showcase */
+.service-panel {
+  transition:
+    flex-grow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease;
+}
+
+.service-panel-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    visibility 0s linear 220ms;
+}
+
+.service-panel[data-expanded="true"] .service-panel-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease 90ms,
+    visibility 0s linear 0s;
+}
+
+.service-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.service-panel-chevron {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-panel[data-expanded="true"] .service-panel-chevron {
+  transform: rotate(45deg);
+}
+
+@media (min-width: 1024px) {
+  .service-panel {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+
+  .service-panel[data-expanded="true"] {
+    flex: 2.6 1 0%;
+  }
+
+  .service-panel-body {
+    display: block;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 150ms ease,
+      visibility 0s linear 160ms;
+  }
+
+  .service-panel[data-expanded="true"] .service-panel-body {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 260ms ease 120ms,
+      visibility 0s linear 0s;
+  }
+
+  .service-panel-inner {
+    min-width: 340px;
+  }
+}
+
+.service-panel[data-expanded="false"] {
+  background-color: #F6F3EB;
+  border-color: #D6D4CC;
+}
+
+.service-panel[data-expanded="false"]:hover {
+  border-color: #8A97A0;
+}
+
+.service-panel[data-expanded="true"][data-panel-tone="light"] {
+  background-color: #FFFFFF;
+  border-color: #064F6E;
+}
+
+.service-panel[data-expanded="true"][data-panel-tone="hanada"] {
+  background-color: #064F6E;
+  border-color: #064F6E;
+  color: #F6F3EB;
+}
+
+.service-panel[data-expanded="true"][data-panel-tone="hanada"] .panel-num,
+.service-panel[data-expanded="true"][data-panel-tone="hanada"] .panel-title,
+.service-panel[data-expanded="true"][data-panel-tone="hanada"] .panel-cta {
+  color: #F6F3EB;
+}
+
+.service-panel[data-expanded="true"][data-panel-tone="hanada"] .panel-copy,
+.service-panel[data-expanded="true"][data-panel-tone="hanada"] .panel-scope {
+  color: #DCE8ED;
+}
+
+.service-panel[data-expanded="true"][data-panel-tone="hanada"] .panel-illustration {
+  color: #6CB8D6;
+}
+
+.service-panel[data-expanded="true"][data-panel-tone="hanada"] .panel-chevron {
+  color: #F6F3EB;
+}
+
+/* Connected Approach rail SVG trace */
+.approach-rail-line {
+  transition: stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.approach-step {
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.approach-step[data-active="true"] {
+  border-color: #6CB8D6;
+  background-color: rgba(232, 239, 242, 0.05);
+}
+
+.approach-step[data-active="true"] .approach-step-kicker {
+  color: #6CB8D6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .scroll-progress-bar {
+    display: none;
+  }
+
+  html.js-reveal .reveal,
+  html.js-reveal .reveal .reveal-image {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .service-panel,
+  .service-panel-body,
+  .service-panel-chevron,
+  .approach-rail-line {
+    transition: none !important;
   }
 }

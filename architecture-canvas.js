@@ -8,12 +8,14 @@
   var phaseLabelEl = document.getElementById("arch-phase-label");
   var phaseDotEl = document.getElementById("arch-phase-dot");
   var inspectorEl = document.getElementById("arch-inspector");
+  var metricsEl = document.getElementById("arch-metrics");
+  var playToggleBtn = document.getElementById("arch-play-toggle");
   var modeButtons = Array.prototype.slice.call(
     document.querySelectorAll("[data-arch-mode]")
   );
 
   var DEFAULT_HINT =
-    "Hover a node to trace dependencies \u00b7 Click to untangle or send a pulse";
+    "Hover or focus a node to trace routes \u00b7 Click to untangle or pulse";
 
   var COLORS = {
     bg: "#FFFFFF",
@@ -134,15 +136,17 @@
     nodeCleanDegree[e.to] += 1;
   });
 
-  var prefersReducedMotion =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var motionQuery = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : null;
+  var prefersReducedMotion = !!(motionQuery && motionQuery.matches);
 
   var state = {
     width: 960,
     height: 360,
     dpr: 1,
     mode: prefersReducedMotion ? "built" : "auto",
+    paused: prefersReducedMotion,
     autoCyclePos: 0.04, // Start cleanly in Act 1
     untangleAmt: prefersReducedMotion ? 1 : 0,
     buildAmt: prefersReducedMotion ? 1 : 0,
@@ -155,6 +159,7 @@
     visible: true,
     rafId: 0,
     hoverNode: -1,
+    lockedNode: -1,
     pointerX: -9999,
     pointerY: -9999,
     pointerActive: false,
@@ -162,6 +167,7 @@
     ripples: [],
     packetCooldown: 0,
     lastPhaseKey: "",
+    lastMetricsText: "",
     lastInspectorText: DEFAULT_HINT,
   };
 
@@ -197,9 +203,9 @@
   function computeLayoutGeometry() {
     var w = state.width;
     var h = state.height;
-    var isCompact = w < 560;
+    var isCompact = w < 520;
 
-    var padX = isCompact ? 26 : Math.max(44, w * 0.065);
+    var padX = isCompact ? 24 : Math.max(36, w * 0.055);
     var topPad = isCompact ? 46 : 56;
     var bottomPad = isCompact ? 24 : 30;
     var usableW = w - padX * 2;
@@ -211,7 +217,7 @@
       colXs.push(padX + (usableW * (c + 0.5)) / 4);
     }
 
-    var boxW = Math.min(isCompact ? 68 : 148, usableW / 4 - (isCompact ? 10 : 24));
+    var boxW = Math.min(isCompact ? 68 : 138, usableW / 4 - (isCompact ? 10 : 18));
     var boxTop = topPad - 22;
     var boxH = usableH + 34;
 
@@ -435,48 +441,61 @@
     if (state.mode === "auto") {
       state.autoCyclePos = (state.autoCyclePos + dt / CYCLE_DURATION) % 1;
       var c = state.autoCyclePos;
+      var targetUntangle;
+      var targetBuild;
+      var targetFlow;
+      var targetSweep;
 
       if (c < 0.22) {
         // Act 1: Entangled Legacy
-        state.untangleAmt = 0;
-        state.buildAmt = 0;
-        state.flowAmt = 0;
-        state.sweepProgress = -0.12;
+        targetUntangle = 0;
+        targetBuild = 0;
+        targetFlow = 0;
+        targetSweep = -0.12;
         state.knotFadeAmt = 0;
       } else if (c < 0.5) {
         // Act 2: Untangling
         var u = (c - 0.22) / 0.28;
-        state.untangleAmt = easeInOutCubic(u);
-        state.sweepProgress = lerp(-0.08, 1.12, u);
-        state.buildAmt = smoothstep(0.68, 1.0, u) * 0.25;
-        state.flowAmt = 0;
+        targetUntangle = easeInOutCubic(u);
+        targetSweep = lerp(-0.08, 1.12, u);
+        targetBuild = smoothstep(0.68, 1.0, u) * 0.25;
+        targetFlow = 0;
         state.knotFadeAmt = 0;
       } else if (c < 0.72) {
         // Act 3: Building Architecture
         var b = (c - 0.5) / 0.22;
-        state.untangleAmt = 1;
-        state.sweepProgress = 1.2;
-        state.buildAmt = lerp(0.25, 1, easeInOutCubic(b));
-        state.flowAmt = smoothstep(0.6, 1.0, b) * 0.45;
+        targetUntangle = 1;
+        targetSweep = 1.2;
+        targetBuild = lerp(0.25, 1, easeInOutCubic(b));
+        targetFlow = smoothstep(0.6, 1.0, b) * 0.45;
         state.knotFadeAmt = 0;
       } else if (c < 0.94) {
         // Act 4: Production Flow
         var f = (c - 0.72) / 0.22;
-        state.untangleAmt = 1;
-        state.sweepProgress = 1.2;
-        state.buildAmt = 1;
-        state.flowAmt = lerp(0.45, 1, smoothstep(0, 0.2, f));
+        targetUntangle = 1;
+        targetSweep = 1.2;
+        targetBuild = 1;
+        targetFlow = lerp(0.45, 1, smoothstep(0, 0.2, f));
         state.knotFadeAmt = 0;
       } else {
         // Smooth transition back to Act 1
         var r = (c - 0.94) / 0.06;
         var re = easeInOutCubic(r);
-        state.untangleAmt = 1 - re;
-        state.buildAmt = 1 - smoothstep(0, 0.5, r);
-        state.flowAmt = 1 - smoothstep(0, 0.35, r);
-        state.sweepProgress = -0.12;
+        targetUntangle = 1 - re;
+        targetBuild = 1 - smoothstep(0, 0.5, r);
+        targetFlow = 1 - smoothstep(0, 0.35, r);
+        targetSweep = -0.12;
         state.knotFadeAmt = re;
       }
+
+      var autoRate = 1 - Math.exp(-8 * dt);
+      state.untangleAmt = lerp(state.untangleAmt, targetUntangle, autoRate);
+      state.buildAmt = lerp(state.buildAmt, targetBuild, autoRate);
+      state.flowAmt = lerp(state.flowAmt, targetFlow, autoRate);
+      state.sweepProgress =
+        Math.abs(targetSweep - state.sweepProgress) > 0.5
+          ? targetSweep
+          : lerp(state.sweepProgress, targetSweep, autoRate);
     } else if (state.mode === "tangled") {
       var rateT = 1 - Math.exp(-5.5 * dt);
       state.untangleAmt = lerp(state.untangleAmt, 0, rateT);
@@ -559,44 +578,57 @@
   }
 
   function updateStatusReadout() {
-    if (!phaseLabelEl || !phaseDotEl) return;
-
     var key;
     var text;
     var dotColor;
+    var metricsText;
 
     if (state.untangleAmt < 0.12) {
       key = "legacy";
       text = "01 / Legacy coupling";
       dotColor = COLORS.legacy;
+      metricsText = LEGACY_EDGES.length + " cycles \u00b7 " + NODES.length + " nodes";
     } else if (state.untangleAmt < 0.96) {
       key = "untangle";
-      text = "02 / Untangling boundaries";
+      text = "02 / Untangling";
       dotColor = COLORS.primary;
+      metricsText = LAYERS.length + " bounded layers";
     } else if (state.buildAmt < 0.92) {
       key = "compose";
-      text = "03 / Composing architecture";
+      text = "03 / Composing";
       dotColor = COLORS.primary;
+      metricsText = "0 cycles \u00b7 " + CLEAN_EDGES.length + " routes";
     } else {
       key = "flow";
       text = "04 / Production flow";
       dotColor = COLORS.primary;
+      metricsText = "0 cycles \u00b7 " + CLEAN_EDGES.length + " routes";
     }
 
     if (key !== state.lastPhaseKey) {
       state.lastPhaseKey = key;
-      phaseLabelEl.textContent = text;
-      phaseDotEl.style.backgroundColor = dotColor;
+      if (phaseLabelEl) phaseLabelEl.textContent = text;
+      if (phaseDotEl) phaseDotEl.style.backgroundColor = dotColor;
     }
+
+    if (metricsEl && metricsText !== state.lastMetricsText) {
+      state.lastMetricsText = metricsText;
+      metricsEl.textContent = metricsText;
+    }
+  }
+
+  function activeInspectNode() {
+    return state.hoverNode >= 0 ? state.hoverNode : state.lockedNode;
   }
 
   function updateHoverInspector() {
     if (!inspectorEl) return;
+    var inspectIdx = activeInspectNode();
     var nextText = DEFAULT_HINT;
-    if (state.hoverNode >= 0) {
-      var n = NODES[state.hoverNode];
+    if (inspectIdx >= 0) {
+      var n = NODES[inspectIdx];
       var layer = LAYERS[n.layer];
-      var deg = nodeCleanDegree[state.hoverNode];
+      var deg = nodeCleanDegree[inspectIdx];
       nextText =
         n.name +
         " (" +
@@ -648,6 +680,15 @@
       ctx.moveTo(cx, cy - s);
       ctx.lineTo(cx, cy + s);
     }
+    // Subtle architectural coordinate scale ticks along top and left edges
+    for (var tx = 72; tx < w - 48; tx += 72) {
+      ctx.moveTo(tx, 6);
+      ctx.lineTo(tx, 10);
+    }
+    for (var ty = 72; ty < h - 48; ty += 72) {
+      ctx.moveTo(6, ty);
+      ctx.lineTo(10, ty);
+    }
     ctx.stroke();
   }
 
@@ -655,7 +696,7 @@
     if (state.buildAmt <= 0.01) return;
 
     var w = state.width;
-    var isCompact = w < 560;
+    var isCompact = w < 620;
     var frameProgress = easeInOutCubic(state.buildAmt);
 
     ctx.save();
@@ -714,6 +755,8 @@
     ctx.save();
     ctx.lineWidth = 1.15;
 
+    var inspectIdx = activeInspectNode();
+
     for (var i = 0; i < LEGACY_EDGES.length; i++) {
       var e = LEGACY_EDGES[i];
       var p0 = nodePositions[e.from];
@@ -727,10 +770,10 @@
       }
 
       var isConnectedToHover =
-        state.hoverNode >= 0 &&
-        (e.from === state.hoverNode || e.to === state.hoverNode);
+        inspectIdx >= 0 &&
+        (e.from === inspectIdx || e.to === inspectIdx);
       var dimFactor =
-        state.hoverNode >= 0 && !isConnectedToHover ? 0.25 : 1;
+        inspectIdx >= 0 && !isConnectedToHover ? 0.25 : 1;
 
       var alpha = legacyAlpha * localCut * (isConnectedToHover ? 0.85 : 0.42) * dimFactor;
       if (alpha <= 0.01) continue;
@@ -774,14 +817,15 @@
 
   function drawCleanEdges() {
     ctx.save();
-    var hasHover = state.hoverNode >= 0;
+    var inspectIdx = activeInspectNode();
+    var hasHover = inspectIdx >= 0;
     var chevronAlpha = smoothstep(0.35, 0.95, state.buildAmt);
 
     for (var i = 0; i < CLEAN_EDGES.length; i++) {
       var e = CLEAN_EDGES[i];
       var buf = morphedEdges[i];
       var isHighlighted =
-        hasHover && (e.from === state.hoverNode || e.to === state.hoverNode);
+        hasHover && (e.from === inspectIdx || e.to === inspectIdx);
 
       if (hasHover) {
         ctx.globalAlpha = isHighlighted ? 0.95 : 0.16;
@@ -899,18 +943,19 @@
   }
 
   function drawNodes() {
-    var isCompact = state.width < 560;
+    var isCompact = state.width < 520;
     var baseRadius = isCompact ? 6.5 : 8.5;
-    var hasHover = state.hoverNode >= 0;
+    var inspectIdx = activeInspectNode();
+    var hasHover = inspectIdx >= 0;
 
-    // Determine direct neighbors when hovering
+    // Determine direct neighbors when hovering or focused
     var isNeighbor = {};
     if (hasHover) {
-      isNeighbor[state.hoverNode] = true;
+      isNeighbor[inspectIdx] = true;
       for (var i = 0; i < CLEAN_EDGES.length; i++) {
         var ce = CLEAN_EDGES[i];
-        if (ce.from === state.hoverNode) isNeighbor[ce.to] = true;
-        if (ce.to === state.hoverNode) isNeighbor[ce.from] = true;
+        if (ce.from === inspectIdx) isNeighbor[ce.to] = true;
+        if (ce.to === inspectIdx) isNeighbor[ce.from] = true;
       }
     }
 
@@ -918,7 +963,7 @@
     for (var nIdx = 0; nIdx < NODES.length; nIdx++) {
       var n = NODES[nIdx];
       var pos = nodePositions[nIdx];
-      var hovered = state.hoverNode === nIdx;
+      var hovered = inspectIdx === nIdx;
       var linked = !!isNeighbor[nIdx];
 
       var alpha = hasHover ? (linked ? 1 : 0.35) : 1;
@@ -1016,7 +1061,7 @@
   }
 
   function tick(now) {
-    if (!state.visible) {
+    if (!state.visible || document.hidden || (state.paused && state.mode !== "untangle")) {
       state.rafId = 0;
       return;
     }
@@ -1028,7 +1073,7 @@
     render();
     updateHoverInspector();
 
-    if (!prefersReducedMotion || state.mode === "untangle") {
+    if ((!prefersReducedMotion && !state.paused) || state.mode === "untangle") {
       state.rafId = window.requestAnimationFrame(tick);
     } else {
       state.rafId = 0;
@@ -1036,9 +1081,25 @@
   }
 
   function startLoop() {
-    if (!state.rafId && state.visible) {
+    if (!state.rafId && state.visible && !document.hidden && (!state.paused || state.mode === "untangle")) {
       state.lastFrame = 0;
       state.rafId = window.requestAnimationFrame(tick);
+    }
+  }
+
+  function syncPlayToggle() {
+    if (!playToggleBtn) return;
+    playToggleBtn.setAttribute("aria-pressed", state.paused ? "true" : "false");
+    playToggleBtn.textContent = state.paused ? "Play" : "Pause";
+  }
+
+  function setPaused(paused) {
+    state.paused = paused;
+    syncPlayToggle();
+    if (paused) {
+      render();
+    } else {
+      startLoop();
     }
   }
 
@@ -1058,13 +1119,26 @@
     });
 
     if (!skipReset) {
-      if (mode === "untangle") {
-        state.untangleAmt = 0;
-        state.buildAmt = 0;
-        state.flowAmt = 0;
-        state.sweepProgress = -0.12;
-        state.untangleTimer = 0;
-        state.packets.length = 0;
+      if (!prefersReducedMotion && state.paused) {
+        state.paused = false;
+        syncPlayToggle();
+      }
+
+      if (mode === "auto") {
+        // Pick up smoothly from current state instead of jumping
+        state.autoCyclePos = state.untangleAmt > 0.6 ? 0.72 : 0.04;
+      } else if (mode === "untangle") {
+        if (state.untangleAmt >= 0.92) {
+          state.untangleAmt = 0;
+          state.buildAmt = 0;
+          state.flowAmt = 0;
+          state.sweepProgress = -0.12;
+          state.untangleTimer = 0;
+          state.packets.length = 0;
+        } else {
+          // Continue smoothly forward from current untangle progress
+          state.untangleTimer = clamp(state.untangleAmt * 0.65, 0, 0.65) * 4.2;
+        }
       } else if (mode === "built" && prefersReducedMotion) {
         state.untangleAmt = 1;
         state.buildAmt = 1;
@@ -1083,9 +1157,10 @@
     updateNodePositions(0);
     computeCleanEdgeGeometry();
     updateStatusReadout();
+    updateHoverInspector();
     render();
 
-    if (!prefersReducedMotion || mode === "untangle") {
+    if ((!prefersReducedMotion && !state.paused) || mode === "untangle") {
       startLoop();
     }
   }
@@ -1127,24 +1202,73 @@
     state.pointerActive = true;
     state.hoverNode = findNearestNode(state.pointerX, state.pointerY);
     updateHoverInspector();
-    if (prefersReducedMotion) render();
+    if (prefersReducedMotion || state.paused) render();
   });
 
   canvas.addEventListener("pointerleave", function () {
     state.pointerActive = false;
     state.hoverNode = -1;
     updateHoverInspector();
-    if (prefersReducedMotion) render();
+    if (prefersReducedMotion || state.paused) render();
   });
 
-  canvas.addEventListener("click", function () {
+  canvas.addEventListener("click", function (ev) {
+    var rect = canvas.getBoundingClientRect();
+    var x = ev.clientX - rect.left;
+    var y = ev.clientY - rect.top;
+    var hit = findNearestNode(x, y);
+
+    if (hit >= 0) {
+      state.lockedNode = state.lockedNode === hit ? -1 : hit;
+      updateHoverInspector();
+      if (state.untangleAmt >= 0.45 && !prefersReducedMotion && !state.paused) {
+        triggerIngestBurst();
+      }
+      render();
+      return;
+    }
+
+    if (state.lockedNode >= 0) {
+      state.lockedNode = -1;
+      updateHoverInspector();
+      render();
+      return;
+    }
+
     if (state.untangleAmt < 0.45) {
       setActiveMode("untangle");
+    } else if (state.mode !== "auto" && state.mode !== "built") {
+      setActiveMode("built");
     } else {
-      if (state.mode !== "auto" && state.mode !== "built") {
-        setActiveMode("built");
+      triggerIngestBurst();
+      if (state.paused) render();
+    }
+  });
+
+  canvas.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+      ev.preventDefault();
+      state.lockedNode = (state.lockedNode + 1) % NODES.length;
+      updateHoverInspector();
+      render();
+    } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+      ev.preventDefault();
+      state.lockedNode =
+        state.lockedNode <= 0 ? NODES.length - 1 : state.lockedNode - 1;
+      updateHoverInspector();
+      render();
+    } else if (ev.key === "Escape") {
+      state.lockedNode = -1;
+      state.hoverNode = -1;
+      updateHoverInspector();
+      render();
+    } else if (ev.key === "Enter" || ev.key === " ") {
+      ev.preventDefault();
+      if (state.untangleAmt < 0.45) {
+        setActiveMode("untangle");
       } else {
         triggerIngestBurst();
+        if (state.paused) render();
       }
     }
   });
@@ -1155,6 +1279,36 @@
       if (targetMode) setActiveMode(targetMode);
     });
   });
+
+  if (playToggleBtn) {
+    playToggleBtn.addEventListener("click", function () {
+      if (prefersReducedMotion && state.paused) {
+        setActiveMode("untangle");
+        return;
+      }
+      setPaused(!state.paused);
+    });
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !state.paused && state.visible) {
+      startLoop();
+    }
+  });
+
+  if (motionQuery && motionQuery.addEventListener) {
+    motionQuery.addEventListener("change", function (ev) {
+      prefersReducedMotion = ev.matches;
+      if (prefersReducedMotion) {
+        state.paused = true;
+        setActiveMode("built");
+      } else {
+        state.paused = false;
+        syncPlayToggle();
+        startLoop();
+      }
+    });
+  }
 
   if (window.ResizeObserver) {
     var ro = new ResizeObserver(function () {
@@ -1170,7 +1324,7 @@
       function (entries) {
         if (entries[0]) {
           state.visible = entries[0].isIntersecting;
-          if (state.visible) startLoop();
+          if (state.visible && !state.paused) startLoop();
         }
       },
       { threshold: 0.05 }
@@ -1179,8 +1333,9 @@
   }
 
   resize();
+  syncPlayToggle();
   setActiveMode(state.mode, true);
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || state.paused) {
     render();
   } else {
     startLoop();

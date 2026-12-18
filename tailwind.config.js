@@ -14,6 +14,7 @@ module.exports = {
         hanada: "#064F6E",
         "hanada-dark": "#12354E",
         "hanada-mist": "#E8EFF2",
+        "hanada-light": "#6CB8D6",
         legacy: "#A64B38",
       },
       fontFamily: {
