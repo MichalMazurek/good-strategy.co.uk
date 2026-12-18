@@ -126,6 +126,7 @@
   /* ------------------------------------------------------------------ */
   /* 3. Expanding 3-Panel Services Showcase                              */
   /* ------------------------------------------------------------------ */
+  var servicePanelsContainer = document.getElementById("service-panels");
   var panels = Array.prototype.slice.call(
     document.querySelectorAll("[data-service-panel]")
   );
@@ -136,6 +137,10 @@
   function setActiveServicePanel(index) {
     if (!panels.length) return;
     var target = ((index % panels.length) + panels.length) % panels.length;
+
+    if (servicePanelsContainer) {
+      servicePanelsContainer.setAttribute("data-active-index", String(target));
+    }
 
     for (var i = 0; i < panels.length; i++) {
       var panel = panels[i];
@@ -162,6 +167,15 @@
   }
 
   if (panels.length && panelTriggers.length) {
+    panels.forEach(function (panel, idx) {
+      panel.addEventListener("click", function (ev) {
+        if (ev.target.closest("a, button")) return;
+        if (panel.getAttribute("data-expanded") !== "true") {
+          setActiveServicePanel(idx);
+        }
+      });
+    });
+
     panelTriggers.forEach(function (trigger, idx) {
       trigger.addEventListener("click", function () {
         setActiveServicePanel(idx);
