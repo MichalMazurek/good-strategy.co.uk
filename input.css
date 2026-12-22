@@ -270,3 +270,32 @@ html.js-reveal .reveal.is-visible .reveal-image {
     transition: none !important;
   }
 }
+
+/* Quiet breadcrumb trail for legal pages. The slash is decorative. */
+.breadcrumb > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb > ol > li + li::before {
+  content: "/";
+  margin-inline-end: 0.5rem;
+  color: #465661;
+}
+
+@supports (content: "/" / "") {
+  .breadcrumb > ol > li + li::before {
+    content: "/" / "";
+  }
+}
+
+@media (forced-colors: active) {
+  .breadcrumb [aria-current="page"] {
+    text-decoration: underline;
+  }
+}
